@@ -1,0 +1,98 @@
+@model IEnumerable<NikeAnalytics.Models.UploadedFile>
+@{ ViewData["Title"] = "Home"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-folder2-open text-warning me-2"></i>My Documents</h4>
+    <a href="/Upload" class="btn btn-sm btn-nike fw-semibold">
+        <i class="bi bi-cloud-upload-fill me-1"></i> Upload New File
+    </a>
+</div>
+
+<div class="row g-4">
+    <!-- Left: file list -->
+    <div class="col-md-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white fw-semibold">
+                <i class="bi bi-list-ul me-1"></i> Uploaded Files (@Model.Count())
+            </div>
+            <div class="list-group list-group-flush" id="fileList">
+                @if (!Model.Any())
+                {
+                    <div class="list-group-item text-muted text-center py-5">
+                        <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                        No files uploaded yet.
+                    </div>
+                }
+                @foreach (var file in Model)
+                {
+                    <a href="#" class="list-group-item list-group-item-action file-item"
+                       data-filename="@file.FileName"
+                       data-createdby="@file.User.FirstName @file.User.LastName"
+                       data-createdon="@file.CreatedOn.ToString("MMM dd, yyyy HH:mm")"
+                       data-filepath="@file.FilePath">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-file-earmark-arrow-up text-warning me-2 fs-5"></i>
+                            <div class="overflow-hidden">
+                                <div class="fw-semibold text-truncate">@file.FileName</div>
+                                <small class="text-muted">@file.CreatedOn.ToString("MMM dd, yyyy")</small>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: file metadata -->
+    <div class="col-md-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white fw-semibold">
+                <i class="bi bi-info-circle me-1"></i> File Details
+            </div>
+            <div class="card-body" id="fileDetails">
+                <div class="text-center text-muted py-5">
+                    <i class="bi bi-arrow-left-circle display-6 d-block mb-2"></i>
+                    Select a file to view details
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-nike { background: #f96302; color: #fff; border: none; }
+    .btn-nike:hover { background: #d4540a; color: #fff; }
+    .file-item.active { background: #fff3ea; border-left: 3px solid #f96302; }
+</style>
+
+<script>
+    document.querySelectorAll('.file-item').forEach(item => {
+        item.addEventListener('click', e => {
+            e.preventDefault();
+            document.querySelectorAll('.file-item').forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+
+            const name = item.dataset.filename;
+            const createdBy = item.dataset.createdby;
+            const createdOn = item.dataset.createdon;
+            const path = item.dataset.filepath;
+
+            document.getElementById('fileDetails').innerHTML = `
+                <dl class="row mt-2">
+                    <dt class="col-sm-4 text-muted">File Name</dt>
+                    <dd class="col-sm-8 fw-semibold">${name}</dd>
+                    <dt class="col-sm-4 text-muted">Created By</dt>
+                    <dd class="col-sm-8">${createdBy}</dd>
+                    <dt class="col-sm-4 text-muted">Uploaded On</dt>
+                    <dd class="col-sm-8">${createdOn}</dd>
+                    <dt class="col-sm-4 text-muted">Download</dt>
+                    <dd class="col-sm-8">
+                        <a href="${path}" download class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-download me-1"></i>${name}
+                        </a>
+                    </dd>
+                </dl>
+            `;
+        });
+    });
+</script>

@@ -1,0 +1,22 @@
+# Python
+modern/.venv/
+modern/__pycache__/
+modern/pages/__pycache__/
+modern/uploads/
+modern/*.db
+modern/**/*.pyc
+__pycache__/
+*.pyc
+*.pyo
+
+# .NET
+classic/NikeAnalytics/bin/
+classic/NikeAnalytics/obj/
+classic/NikeAnalytics/*.db
+classic/NikeAnalytics/wwwroot/uploads/
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/

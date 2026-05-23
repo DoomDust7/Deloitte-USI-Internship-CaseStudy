@@ -1,0 +1,76 @@
+@model UserManageViewModel
+@{ ViewData["Title"] = "My Profile"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white fw-semibold">
+                <i class="bi bi-person-gear me-1"></i> Manage Profile
+            </div>
+            <div class="card-body p-4">
+                @if (TempData["Success"] is string msg)
+                {
+                    <div class="alert alert-success d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill fs-5"></i> @msg
+                    </div>
+                }
+
+                <form asp-action="Manage" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <h6 class="text-muted fw-semibold mb-3 text-uppercase" style="font-size:.75rem;letter-spacing:.08em">Personal Info</h6>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label asp-for="FirstName" class="form-label fw-semibold"></label>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="col">
+                            <label asp-for="LastName" class="form-label fw-semibold"></label>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="MobileNumber" class="form-label fw-semibold"></label>
+                        <input asp-for="MobileNumber" class="form-control" />
+                        <span asp-validation-for="MobileNumber" class="text-danger small"></span>
+                    </div>
+
+                    <h6 class="text-muted fw-semibold mb-3 text-uppercase" style="font-size:.75rem;letter-spacing:.08em">Change Password <span class="text-muted fw-normal">(optional)</span></h6>
+                    <div class="mb-3">
+                        <label asp-for="NewPassword" class="form-label fw-semibold"></label>
+                        <input asp-for="NewPassword" class="form-control" placeholder="Leave blank to keep current" />
+                        <span asp-validation-for="NewPassword" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="ConfirmNewPassword" class="form-label fw-semibold"></label>
+                        <input asp-for="ConfirmNewPassword" class="form-control" />
+                        <span asp-validation-for="ConfirmNewPassword" class="text-danger small"></span>
+                    </div>
+
+                    <hr />
+                    <div class="mb-4">
+                        <label asp-for="CurrentPassword" class="form-label fw-semibold">Current Password <span class="text-danger">*</span></label>
+                        <input asp-for="CurrentPassword" class="form-control" placeholder="Required to save any changes" />
+                        <span asp-validation-for="CurrentPassword" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-nike w-100 fw-bold py-2">
+                        <i class="bi bi-save me-1"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-nike { background: #f96302; color: #fff; border: none; }
+    .btn-nike:hover { background: #d4540a; color: #fff; }
+</style>
